@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spacademy codeshare</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172033;
+}
+
+/* Academy Header */
+.academy-header {
+    max-width: 1400px;
+    margin: 0 auto 22px;
+    padding: 18px 30px;
+    background: white;
+    border-top: 5px solid #1557b0;
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+}
+
+/* Logo */
+.academy-logo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Contact Details */
+.academy-details {
+    display: flex;
+    flex: 1;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px 25px;
+}
+
+.academy-details span {
+    font-size: 14px;
+    color: #334155;
+    white-space: nowrap;
+}
+
+.academy-details a {
+    color: #1557b0;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Page Title */
+.page-title {
+    margin: 26px 0 18px;
+    color: #102b55;
+}
+
+/* Feedback & Certificate Links */
+.links {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid #dbe2ea;
+}
+
+.links a {
+    flex: 1 1 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 10px;
+    background: #1557b0;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+}
+
+.links a:hover {
+    background: #10458e;
+}
+
+.links a.cert {
+    background: white;
+    color: #1557b0;
+    border: 2px solid #1557b0;
+}
+
+.links a.cert:hover {
+    background: #e8eef6;
+}
+
+/* Page redirect links */
+.links.page-links a {
+    background: #102b55;
+}
+
+.links.page-links a:hover {
+    background: #0b1f3d;
+}
+
+/* Social links */
+.links.social-links a {
+    background: white;
+    color: #1557b0;
+    border: 2px solid #1557b0;
+}
+
+.links.social-links a:hover {
+    background: #e8eef6;
+}
+
+/* Workspace */
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+    gap: 20px;
+    max-width: 1400px;
+    margin: auto;
+    align-items: start;
+}
+
+/* Panels */
+.panel {
+    background: white;
+    border: 1px solid #dbe2ea;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #e8eef6;
+    font-weight: 700;
+}
+
+/* Copy Button */
+.copy {
+    border: 0;
+    border-radius: 7px;
+    padding: 8px 13px;
+    background: #1557b0;
+    color: white;
+    cursor: pointer;
+}
+
+.copy:hover {
+    background: #10458e;
+}
+
+/* Code */
+pre {
+    margin: 0;
+    padding: 18px;
+    overflow: auto;
+    max-height: 78vh;
+    background: #0f172a;
+    color: #e2e8f0;
+    font: 13px/1.65 Consolas, Monaco, monospace;
+    white-space: pre;
+    tab-size: 4;
+}
+
+/* Live Output */
+iframe {
+    display: block;
+    width: 100%;
+    height: 520px;
+    border: 0;
+    background: white;
+}
+
+/* Footer */
+.academy-footer {
+    max-width: 1400px;
+    margin: 22px auto 0;
+    padding: 15px;
+    background: white;
+    border-top: 4px solid #1557b0;
+    border-radius: 8px;
+    text-align: center;
+    color: #334155;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    body {
+        padding: 14px;
+    }
+
+    .academy-header {
+        flex-direction: column;
+        padding: 18px;
+        text-align: center;
+    }
+
+    .academy-logo {
+        width: 90px;
+        height: 90px;
+    }
+
+    .academy-details {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    pre {
+        max-height: 55vh;
+    }
+
+    iframe {
+        height: 420px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Academy Header -->
+<header class="academy-header">
+
+    <img src="logo-mark.png"
+         alt="SP Academy Logo"
+         class="academy-logo">
+
+    <div class="academy-details">
+        <span>
+            🌐 <a href="https://www.spacademy.ai" target="_blank" rel="noopener">
+                www.spacademy.ai
+            </a>
+        </span>
+
+        <span>☎ 9179133358</span>
+
+        <span>
+            ✉ <a href="mailto:director@spacademy.ai">
+                director@spacademy.ai
+            </a>
+        </span>
+    </div>    
+
+    <nav class="links social-links" aria-label="Social media links">
+        <a href="https://wa.me/919179133358" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.instagram.com/spacademy.ai" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/company/swyam-prabha-it-academy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.facebook.com/profile.php?id=61564737301001" target="_blank" rel="noopener noreferrer">Facebook</a>
+    </nav>
+
+</header>
+
+<h1 class="page-title">React To-Do App</h1>
+
+<main class="workspace">
+
+    <!-- Code Panel -->
+    <section class="panel">
+
+        <div class="panel-head">
+            <span>React (JSX) Code</span>
+            <button class="copy" id="copyButton" type="button">
+                Copy code
+            </button>
+        </div>
+
+        <pre><code id="sourceCode">import {useState} from &quot;react&quot;;
+export default function App() {
+    const [todo, setToDo] = useState(&quot;&quot;)
+    const [todoList, setToDoList] = useState([])
+  return (
+      &lt;form onSubmit={(e)=&gt;{
+          e.preventDefault();
+          setToDoList([...todoList, todo])
+          setToDo(&quot;&quot;)
+      }}&gt;
+          &lt;input value={todo} onChange={(e)=&gt;{setToDo(e.target.value)}}&gt;&lt;/input&gt;
+          &lt;ul&gt;{todoList.map((todo)=&gt;(
+              &lt;li&gt;{todo}&lt;/li&gt;
+          ))}&lt;/ul&gt;
+      &lt;/form&gt;
+  )
+}</code></pre>
+
+    </section>
+
+    <!-- Live Output Panel -->
+    <section class="panel">
+
+        <div class="panel-head">
+            <span>Live Output</span>
+        </div>
+
+        <iframe
+            title="React To-Do App output"
+            srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;style&gt;
+body{font-family:Arial,sans-serif;padding:24px;color:#172033}
+.app{max-width:520px;margin:30px auto}
+form{display:flex;flex-direction:column;gap:14px}
+input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #94a3b8;border-radius:6px;font-size:16px}
+ul{padding-left:24px}
+li{padding:7px 0;border-bottom:1px solid #e2e8f0;overflow-wrap:anywhere}
+.hint{font-size:13px;color:#64748b}
+&lt;/style&gt;
+&lt;script crossorigin src=&quot;https://unpkg.com/react@18/umd/react.development.js&quot;&gt;&lt;/script&gt;
+&lt;script crossorigin src=&quot;https://unpkg.com/react-dom@18/umd/react-dom.development.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@babel/standalone/babel.min.js&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
+&lt;script type=&quot;text/babel&quot;&gt;
+const {useState} = React;
+function App() {
+  const [todo, setToDo] = useState(&quot;&quot;);
+  const [todoList, setToDoList] = useState([]);
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;h2&gt;My To-Do List&lt;/h2&gt;
+      &lt;form onSubmit={(e) =&gt; {
+        e.preventDefault();
+        setToDoList([...todoList, todo]);
+        setToDo(&quot;&quot;);
+      }}&gt;
+        &lt;input value={todo} onChange={(e) =&gt; setToDo(e.target.value)} placeholder=&quot;Type a task and press Enter&quot; /&gt;
+        &lt;span className=&quot;hint&quot;&gt;Press Enter to add a task.&lt;/span&gt;
+        &lt;ul&gt;{todoList.map((item, index) =&gt; &lt;li key={index}&gt;{item}&lt;/li&gt;)}&lt;/ul&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  );
+}
+ReactDOM.createRoot(document.getElementById(&quot;root&quot;)).render(&lt;App /&gt;);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;">
+        </iframe>
+
+    </section>
+
+</main>
+<nav class="links" aria-label="Feedback and certificate links">
+        <a href="/codeshare/react-todo">React ToDo App</a>
+        <a class="cert" href="https://forms.gle/ZcaVo824KvQXdZ928" target="_blank" rel="noopener noreferrer">Feedback Form</a>
+        <a class="cert" href="https://forms.gle/BkT9maGzYjiHuVH27" target="_blank" rel="noopener noreferrer">Certificate of Participation</a>
+    </nav>
+<!-- Footer -->
+<footer class="academy-footer">
+    © SP Academy | Learn. Build. Grow.
+</footer>
+
+<script>
+const copyButton = document.getElementById("copyButton");
+const sourceCode = document.getElementById("sourceCode");
+
+copyButton.addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(sourceCode.textContent);
+
+        copyButton.textContent = "Copied!";
+
+        setTimeout(() => {
+            copyButton.textContent = "Copy code";
+        }, 1500);
+
+    } catch {
+        const range = document.createRange();
+        range.selectNodeContents(sourceCode);
+
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+
+        copyButton.textContent = "Select and copy";
+    }
+});
+</script>
+
+</body>
+</html>
