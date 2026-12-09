@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do App – Code & Output</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172033;
+}
+
+/* Academy Header */
+.academy-header {
+    max-width: 1400px;
+    margin: 0 auto 22px;
+    padding: 18px 30px;
+    background: white;
+    border-top: 5px solid #1557b0;
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+}
+
+/* Logo */
+.academy-logo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Contact Details */
+.academy-details {
+    display: flex;
+    flex: 1;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px 25px;
+}
+
+.academy-details span {
+    font-size: 14px;
+    color: #334155;
+    white-space: nowrap;
+}
+
+.academy-details a {
+    color: #1557b0;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Page Title */
+.page-title {
+    margin: 26px 0 18px;
+    color: #102b55;
+}
+
+/* Feedback & Certificate Links */
+.links {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid #dbe2ea;
+}
+
+.links a {
+    flex: 1 1 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 10px;
+    background: #1557b0;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+}
+
+.links a:hover {
+    background: #10458e;
+}
+
+.links a.cert {
+    background: white;
+    color: #1557b0;
+    border: 2px solid #1557b0;
+}
+
+.links a.cert:hover {
+    background: #e8eef6;
+}
+
+/* Page redirect links */
+.links.page-links a {
+    background: #102b55;
+}
+
+.links.page-links a:hover {
+    background: #0b1f3d;
+}
+
+/* Social links */
+.links.social-links a {
+    background: white;
+    color: #1557b0;
+    border: 2px solid #1557b0;
+}
+
+.links.social-links a:hover {
+    background: #e8eef6;
+}
+
+/* Workspace */
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+    gap: 20px;
+    max-width: 1400px;
+    margin: auto;
+    align-items: start;
+}
+
+/* Panels */
+.panel {
+    background: white;
+    border: 1px solid #dbe2ea;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #e8eef6;
+    font-weight: 700;
+}
+
+/* Copy Button */
+.copy {
+    border: 0;
+    border-radius: 7px;
+    padding: 8px 13px;
+    background: #1557b0;
+    color: white;
+    cursor: pointer;
+}
+
+.copy:hover {
+    background: #10458e;
+}
+
+/* Code */
+pre {
+    margin: 0;
+    padding: 18px;
+    overflow: auto;
+    max-height: 78vh;
+    background: #0f172a;
+    color: #e2e8f0;
+    font: 13px/1.65 Consolas, Monaco, monospace;
+    white-space: pre;
+    tab-size: 4;
+}
+
+/* Live Output */
+iframe {
+    display: block;
+    width: 100%;
+    height: 520px;
+    border: 0;
+    background: white;
+}
+
+/* Footer */
+.academy-footer {
+    max-width: 1400px;
+    margin: 22px auto 0;
+    padding: 15px;
+    background: white;
+    border-top: 4px solid #1557b0;
+    border-radius: 8px;
+    text-align: center;
+    color: #334155;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    body {
+        padding: 14px;
+    }
+
+    .academy-header {
+        flex-direction: column;
+        padding: 18px;
+        text-align: center;
+    }
+
+    .academy-logo {
+        width: 90px;
+        height: 90px;
+    }
+
+    .academy-details {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    pre {
+        max-height: 55vh;
+    }
+
+    iframe {
+        height: 420px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Academy Header -->
+<header class="academy-header">
+
+    <img src="logo-mark.png"
+         alt="SP Academy Logo"
+         class="academy-logo">
+
+    <div class="academy-details">
+        <span>
+            🌐 <a href="https://www.spacademy.ai" target="_blank" rel="noopener">
+                www.spacademy.ai
+            </a>
+        </span>
+
+        <span>☎ 9179133358</span>
+
+        <span>
+            ✉ <a href="mailto:director@spacademy.ai">
+                director@spacademy.ai
+            </a>
+        </span>
+    </div>
+
+    <nav class="links" aria-label="Feedback and certificate links">
+        <a href="https://forms.gle/DpoUdbSLeqSsuuUv9">Day 2 Feedback</a>
+        <a class="cert" href="https://docs.google.com/forms/d/e/1FAIpQLSdznj7YNGI15_d1MCySbiwOq8UR1bTbyBvEWVybuxOMXVtIaA/viewform" target="_blank" rel="noopener noreferrer">Certificate of Participation</a>
+    </nav>
+
+    <nav class="links page-links" aria-label="Other project pages">
+        <a href="react/">React Like Button</a>
+        <a href="datascraping/">Google Results Scraper</a>
+        <a href="https://counterapp-kee2.onrender.com/" target="_blank" rel="noopener noreferrer">Full Stack Counter App</a>
+        <a href="https://github.com/alsiam/web-projects" target="_blank" rel="noopener noreferrer">All Web Projects (GitHub)</a>
+    </nav>
+
+    <nav class="links social-links" aria-label="Social media links">
+        <a href="https://wa.me/919179133358" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.instagram.com/spacademy.ai" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/company/swyam-prabha-it-academy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.facebook.com/profile.php?id=61564737301001" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://github.com/khemssharma/" target="_blank" rel="noopener noreferrer">Ayush's GitHub</a>
+    </nav>
+
+</header>
+
+<h1 class="page-title">To-Do App</h1>
+
+<main class="workspace">
+
+    <!-- Code Panel -->
+    <section class="panel">
+
+        <div class="panel-head">
+            <span>HTML / JavaScript Code</span>
+            <button class="copy" id="copyButton" type="button">
+                Copy code
+            </button>
+        </div>
+
+        <pre><code id="sourceCode">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;form onsubmit="addToToDo(event)"&gt;
+        &lt;input id="i1" type="text"&gt;
+        &lt;button type="submit"&gt;Add To ToDo&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;ul id="ul1"&gt;
+    &lt;/ul&gt;
+
+    &lt;script&gt;
+        let todoList = [];
+        const ulElement = document.getElementById("ul1");
+
+        function addToToDo(e) {
+            e.preventDefault();
+            const inputElement = document.getElementById("i1");
+            const todo = inputElement.value;
+            todoList = [...todoList, todo];
+            inputElement.value = "";
+            printTodo();
+        }
+
+        function printTodo() {
+            ulElement.innerHTML = "";
+            todoList.map((todo) =&gt; {
+                const listItem = document.createElement("li");
+                listItem.textContent = todo;
+                ulElement.append(listItem);
+            });
+        }
+    &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    </section>
+
+    <!-- Live Output Panel -->
+    <section class="panel">
+
+        <div class="panel-head">
+            <span>Live Output</span>
+        </div>
+
+        <iframe
+            title="To-Do App output"
+            srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta name='viewport' content='width=device-width, initial-scale=1'&gt;&lt;style&gt;body{font-family:Arial,sans-serif;padding:20px}form{display:flex;gap:8px;flex-wrap:wrap}input{padding:9px;flex:1;min-width:120px}button{padding:9px 14px;cursor:pointer}li{margin:8px 0}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form onsubmit='addToToDo(event)'&gt;&lt;input id='i1' type='text'&gt;&lt;button type='submit'&gt;Add To ToDo&lt;/button&gt;&lt;/form&gt;&lt;ul id='ul1'&gt;&lt;/ul&gt;&lt;script&gt;let todoList=[];const ulElement=document.getElementById('ul1');function addToToDo(e){e.preventDefault();const inputElement=document.getElementById('i1');const todo=inputElement.value;todoList=[...todoList,todo];inputElement.value='';printTodo();}function printTodo(){ulElement.innerHTML='';todoList.map((todo)=&gt;{const listItem=document.createElement('li');listItem.textContent=todo;ulElement.append(listItem);});}&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;">
+        </iframe>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="academy-footer">
+    © SP Academy | Learn. Build. Grow.
+</footer>
+
+<script>
+const copyButton = document.getElementById("copyButton");
+const sourceCode = document.getElementById("sourceCode");
+
+copyButton.addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(sourceCode.textContent);
+
+        copyButton.textContent = "Copied!";
+
+        setTimeout(() => {
+            copyButton.textContent = "Copy code";
+        }, 1500);
+
+    } catch {
+        const range = document.createRange();
+        range.selectNodeContents(sourceCode);
+
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+
+        copyButton.textContent = "Select and copy";
+    }
+});
+</script>
+
+</body>
+</html>
