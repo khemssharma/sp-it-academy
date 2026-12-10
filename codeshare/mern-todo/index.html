@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SP Academy | Express To-Do Backend</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+.academy-header{max-width:1400px;margin:0 auto 22px;padding:18px 30px;background:white;border-top:5px solid #1557b0;border-radius:0 0 12px 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:25px;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.academy-logo{width:110px;height:110px;object-fit:contain;display:block;flex-shrink:0}
+.academy-details{display:flex;flex:1;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:15px 25px}
+.academy-details span{font-size:14px;color:#334155;white-space:nowrap}
+.academy-details a{color:#1557b0;text-decoration:none;font-weight:600}
+.links{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:12px;padding-top:18px;border-top:1px solid #dbe2ea}
+.links a{flex:1 1 180px;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:10px;background:#1557b0;color:white;font-weight:700;font-size:14px;text-align:center;text-decoration:none;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.links a:hover{background:#10458e}
+.links.social-links a{background:white;color:#1557b0;border:2px solid #1557b0}
+.links.social-links a:hover,.links a.cert:hover{background:#e8eef6}
+.page-title{max-width:1400px;margin:26px auto 18px;color:#102b55}
+.workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:20px;max-width:1400px;margin:auto;align-items:start}
+.panel{background:white;border:1px solid #dbe2ea;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:#e8eef6;font-weight:700}
+.copy{border:0;border-radius:7px;padding:8px 13px;background:#1557b0;color:white;cursor:pointer}
+.copy:hover{background:#10458e}
+pre{margin:0;padding:18px;overflow:auto;max-height:78vh;background:#0f172a;color:#e2e8f0;font:13px/1.65 Consolas,Monaco,monospace;white-space:pre;tab-size:4}
+.api-content{padding:20px}
+.api-content h2{margin:0 0 8px;color:#102b55;font-size:21px}
+.api-content p{color:#475569;line-height:1.55;margin:0 0 18px}
+.endpoint{border:1px solid #dbe2ea;border-radius:9px;margin:14px 0;overflow:hidden}
+.endpoint-head{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f8fafc;font-weight:700}
+.method{font-size:11px;letter-spacing:.4px;padding:5px 8px;border-radius:5px;color:white;background:#16834a}
+.method.post{background:#1557b0}
+.path{font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+.endpoint p{padding:0 12px;margin:10px 0;color:#475569;font-size:13px}
+.endpoint pre{max-height:none;padding:12px;font-size:12px}
+.note{padding:12px 14px;border-left:4px solid #d97706;background:#fffbeb;border-radius:6px;color:#78350f;font-size:13px;line-height:1.5;margin-top:18px}
+.academy-footer{max-width:1400px;margin:22px auto 0;padding:15px;background:white;border-top:4px solid #1557b0;border-radius:8px;text-align:center;color:#334155;font-size:13px}
+@media(max-width:850px){body{padding:14px}.academy-header{flex-direction:column;padding:18px;text-align:center}.academy-logo{width:90px;height:90px}.academy-details{flex-direction:column;gap:12px}.workspace{grid-template-columns:1fr}pre{max-height:55vh}}
+</style>
+</head>
+<body>
+<header class="academy-header">
+    <img src="logo-mark.png" alt="SP Academy Logo" class="academy-logo">
+    <div class="academy-details">
+        <span>🌐 <a href="https://www.spacademy.ai" target="_blank" rel="noopener">www.spacademy.ai</a></span>
+        <span>☎ 9179133358</span>
+        <span>✉ <a href="mailto:director@spacademy.ai">director@spacademy.ai</a></span>
+    </div>
+    <nav class="links social-links" aria-label="Social media links">
+        <a href="https://wa.me/919179133358" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.instagram.com/spacademy.ai" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/company/swyam-prabha-it-academy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.facebook.com/profile.php?id=61564737301001" target="_blank" rel="noopener noreferrer">Facebook</a>
+    </nav>
+</header>
+
+<h1 class="page-title">Node.js &amp; Express To-Do Backend</h1>
+
+<main class="workspace">
+    <section class="panel">
+        <div class="panel-head">
+            <span>Express.js Code</span>
+            <button class="copy" id="copyButton" type="button">Copy code</button>
+        </div>
+        <pre><code id="sourceCode">const express = require("express");
+const cors = require("cors");
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+let todoList = [];
+
+app.get("/", (req, res) =&gt; {
+    res.json(todoList);
+});
+
+app.post("/todos", (req, res) =&gt; {
+    const { todo } = req.body;
+    todoList.push(todo);
+
+    res.json({data: todo});
+});
+
+app.listen(5000, () =&gt; {
+    console.log("Server running");
+});</code></pre>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head"><span>API Overview &amp; Example Output</span></div>
+        <div class="api-content">
+            <h2>To-Do API</h2>
+            <p>Start the Express server, then send requests to <strong>http://localhost:5000</strong>.</p>
+
+            <div class="endpoint">
+                <div class="endpoint-head"><span class="method">GET</span><span class="path">/</span></div>
+                <p>Returns the complete to-do list.</p>
+                <pre><code>[
+  "Learn Express",
+  "Build a To-Do App"
+]</code></pre>
+            </div>
+
+            <div class="endpoint">
+                <div class="endpoint-head"><span class="method post">POST</span><span class="path">/todos</span></div>
+                <p>Adds a new to-do. Send JSON in the request body.</p>
+                <pre><code>// Request body
+{
+  "todo": "Practice API requests"
+}
+
+// Response
+{
+  "data": "Practice API requests"
+}</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Remember:</strong> <code>cors()</code> allows requests from different origins, and <code>express.json()</code> lets Express read JSON data sent in the request body.
+            </div>
+        </div>
+    </section>
+</main>
+
+<nav class="links" aria-label="Feedback and certificate links">
+    <a class="cert" href="https://forms.gle/ZcaVo824KvQXdZ928" target="_blank" rel="noopener noreferrer">Feedback Form</a>
+    <a class="cert" href="https://forms.gle/BkT9maGzYjiHuVH27" target="_blank" rel="noopener noreferrer">Certificate of Participation</a>
+</nav>
+
+<footer class="academy-footer">© SP Academy | Learn. Build. Grow.</footer>
+
+<script>
+const copyButton = document.getElementById("copyButton");
+const sourceCode = document.getElementById("sourceCode");
+
+copyButton.addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(sourceCode.textContent);
+        copyButton.textContent = "Copied!";
+        setTimeout(() => copyButton.textContent = "Copy code", 1500);
+    } catch {
+        const range = document.createRange();
+        range.selectNodeContents(sourceCode);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyButton.textContent = "Select and copy";
+    }
+});
+</script>
+</body>
+</html>
