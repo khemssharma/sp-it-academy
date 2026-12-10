@@ -11,7 +11,7 @@ app.get("/", (req, res) => {
     res.json({ todos: todoList });
 });
 
-app.post("/addTodo", (req, res) => {
+app.post("/todos", (req, res) => {
     const { todo } = req.body;
     todoList.push(todo);
     res.json({ todos: todoList });

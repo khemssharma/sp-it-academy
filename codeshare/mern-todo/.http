@@ -1,4 +1,4 @@
-@baseUrl = https://sp-it-acadedy.onrender.com
+@baseUrl = https://sp-it-academy.onrender.com
 
 ### 1. Get all todos
 GET {{baseUrl}}/

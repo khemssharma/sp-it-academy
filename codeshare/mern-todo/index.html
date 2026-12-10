@@ -19,6 +19,7 @@ body{margin:0;padding:24px;font-family:Arial,sans-serif;background:#f1f5f9;color
 .links.social-links a:hover,.links a.cert:hover{background:#e8eef6}
 .page-title{max-width:1400px;margin:26px auto 18px;color:#102b55}
 .workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:20px;max-width:1400px;margin:auto;align-items:start}
+.code-col{display:grid;gap:20px;min-width:0}
 .panel{background:white;border:1px solid #dbe2ea;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.06)}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;background:#e8eef6;font-weight:700}
 .copy{border:0;border-radius:7px;padding:8px 13px;background:#1557b0;color:white;cursor:pointer}
@@ -55,15 +56,16 @@ pre{margin:0;padding:18px;overflow:auto;max-height:78vh;background:#0f172a;color
     </nav>
 </header>
 
-<h1 class="page-title">Node.js &amp; Express To-Do Backend</h1>
+<h1 class="page-title">Node.js &amp; Express To-Do Backend + React Frontend</h1>
 
 <main class="workspace">
-    <section class="panel">
-        <div class="panel-head">
-            <span>Express.js Code</span>
-            <button class="copy" id="copyButton" type="button">Copy code</button>
-        </div>
-        <pre><code id="sourceCode">const express = require("express");
+    <div class="code-col">
+        <section class="panel">
+            <div class="panel-head">
+                <span>Backend: server.js (Express)</span>
+                <button class="copy" type="button" data-target="serverCode">Copy code</button>
+            </div>
+            <pre><code id="serverCode">const express = require("express");
 const cors = require("cors");
 const app = express();
 
@@ -73,39 +75,89 @@ app.use(express.json());
 let todoList = [];
 
 app.get("/", (req, res) =&gt; {
-    res.json(todoList);
+    res.json({ todos: todoList });
 });
 
 app.post("/todos", (req, res) =&gt; {
     const { todo } = req.body;
     todoList.push(todo);
-
-    res.json({data: todo});
+    res.json({ todos: todoList });
 });
 
-app.listen(5000, () =&gt; {
-    console.log("Server running");
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, "0.0.0.0", () =&gt; {
+    console.log(`Server running on port ${PORT}`);
 });</code></pre>
-    </section>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <span>Frontend: App.jsx (React)</span>
+                <button class="copy" type="button" data-target="reactCode">Copy code</button>
+            </div>
+            <pre><code id="reactCode">import {useState, useEffect} from "react"
+export default function App() {   
+    const [todo, setTodo] = useState("")
+    const [todos, setTodos] = useState([])
+    const API = "https://sp-it-academy.onrender.com";
+    useEffect(()=&gt;{
+        fetch(API)
+            .then(res=&gt;res.json())
+            .then(data=&gt;setTodos(data.todos))
+            .then(err=&gt;console.log(err))
+    }, [])
+    async function addToToDo(e){
+        e.preventDefault(); 
+        if(!todo) return;
+        const response = await fetch(`${API}/todos`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                todo: todo
+            })
+        });
+        console.log(response)
+        
+        const result = await response.json();
+
+        setTodos(result.todos);
+        setTodo("");
+    } 
+  return (
+      &lt;div&gt;
+          &lt;form onSubmit={addToToDo}&gt;
+              &lt;input onChange={(e)=&gt;{setTodo(e.target.value)}} value={todo}/&gt;
+          &lt;/form&gt;          
+          &lt;ul&gt;{todos.map((todo)=&gt;(&lt;li&gt;{todo}&lt;/li&gt;))}&lt;/ul&gt;
+      &lt;/div&gt;
+      )
+}</code></pre>
+        </section>
+    </div>
 
     <section class="panel">
         <div class="panel-head"><span>API Overview &amp; Example Output</span></div>
         <div class="api-content">
             <h2>To-Do API</h2>
-            <p>Start the Express server, then send requests to <strong>http://localhost:5000</strong>.</p>
+            <p>Start the Express server, then send requests to <strong>http://localhost:5000</strong> (or your deployed URL, e.g. <strong>https://sp-it-academy.onrender.com</strong>).</p>
 
             <div class="endpoint">
                 <div class="endpoint-head"><span class="method">GET</span><span class="path">/</span></div>
-                <p>Returns the complete to-do list.</p>
-                <pre><code>[
-  "Learn Express",
-  "Build a To-Do App"
-]</code></pre>
+                <p>Returns the complete to-do list inside a <code>todos</code> key.</p>
+                <pre><code>{
+  "todos": [
+    "Learn Express",
+    "Build a To-Do App"
+  ]
+}</code></pre>
             </div>
 
             <div class="endpoint">
                 <div class="endpoint-head"><span class="method post">POST</span><span class="path">/todos</span></div>
-                <p>Adds a new to-do. Send JSON in the request body.</p>
+                <p>Adds a new to-do and returns the updated list. Send JSON in the request body.</p>
                 <pre><code>// Request body
 {
   "todo": "Practice API requests"
@@ -113,12 +165,16 @@ app.listen(5000, () =&gt; {
 
 // Response
 {
-  "data": "Practice API requests"
+  "todos": [
+    "Learn Express",
+    "Build a To-Do App",
+    "Practice API requests"
+  ]
 }</code></pre>
             </div>
 
             <div class="note">
-                <strong>Remember:</strong> <code>cors()</code> allows requests from different origins, and <code>express.json()</code> lets Express read JSON data sent in the request body.
+                <strong>Remember:</strong> <code>cors()</code> allows requests from different origins (like your React app), and <code>express.json()</code> lets Express read JSON data sent in the request body.
             </div>
         </div>
     </section>
@@ -132,22 +188,23 @@ app.listen(5000, () =&gt; {
 <footer class="academy-footer">© SP Academy | Learn. Build. Grow.</footer>
 
 <script>
-const copyButton = document.getElementById("copyButton");
-const sourceCode = document.getElementById("sourceCode");
-
-copyButton.addEventListener("click", async () => {
-    try {
-        await navigator.clipboard.writeText(sourceCode.textContent);
-        copyButton.textContent = "Copied!";
-        setTimeout(() => copyButton.textContent = "Copy code", 1500);
-    } catch {
-        const range = document.createRange();
-        range.selectNodeContents(sourceCode);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        copyButton.textContent = "Select and copy";
-    }
+document.querySelectorAll(".copy").forEach(button => {
+    const original = button.textContent;
+    button.addEventListener("click", async () => {
+        const source = document.getElementById(button.dataset.target);
+        try {
+            await navigator.clipboard.writeText(source.textContent);
+            button.textContent = "Copied!";
+            setTimeout(() => button.textContent = original, 1500);
+        } catch {
+            const range = document.createRange();
+            range.selectNodeContents(source);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = "Select and copy";
+        }
+    });
 });
 </script>
 </body>
