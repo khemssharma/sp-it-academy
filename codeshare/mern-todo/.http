@@ -1,0 +1,14 @@
+@baseUrl = https://sp-it-acadedy.onrender.com
+
+### 1. Get all todos
+GET {{baseUrl}}/
+Accept: application/json
+
+
+### 2. Add first todo
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{
+    "todo": "Learn React"
+}
