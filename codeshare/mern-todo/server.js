@@ -8,14 +8,13 @@ app.use(express.json());
 let todoList = [];
 
 app.get("/", (req, res) => {
-    res.json(todoList);
+    res.json({ todos: todoList });
 });
 
 app.post("/todos", (req, res) => {
     const { todo } = req.body;
     todoList.push(todo);
-
-    res.json({data: todo});
+    res.json({ todos: todoList });
 });
 
 app.listen(5000, () => {
