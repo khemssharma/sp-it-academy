@@ -34,6 +34,21 @@
   <link rel="stylesheet" href="css/animations.css?v=9">
   <link rel="stylesheet" href="css/responsive.css?v=10">
   <style>
+    .event-popup{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,10,30,.72);backdrop-filter:blur(3px)}
+    .event-popup.is-open{display:flex;animation:evFade .35s ease}
+    .event-popup-box{position:relative;max-width:min(460px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;animation:evPop .4s cubic-bezier(.2,.9,.3,1.2)}
+    .event-popup-box img{display:block;width:100%;height:auto;max-height:calc(100vh - 110px);object-fit:contain;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+    .event-popup-close{position:absolute;top:-12px;right:-12px;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:#111;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:2}
+    .event-popup-actions{display:flex;gap:10px}
+    .event-popup-actions a{flex:1;text-align:center;padding:12px 14px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+    .event-popup-actions .ev-primary{background:#ffd23f;color:#111}
+    .event-popup-actions .ev-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+    @keyframes evFade{from{opacity:0}to{opacity:1}}
+    @keyframes evPop{from{transform:translateY(20px) scale(.95);opacity:0}to{transform:none;opacity:1}}
+    @media (max-width:480px){.event-popup-close{top:-8px;right:-4px}}
+    @media (prefers-reduced-motion:reduce){.event-popup.is-open,.event-popup-box{animation:none}}
+  </style>
+  <style>
     .hero-photo-slider{position:relative;width:100%;aspect-ratio:4/3;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(40,30,90,.25);background:#e9e6f5}
     .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 6s ease}
     .hero-photo.is-active{opacity:1;transform:scale(1)}
@@ -1031,5 +1046,31 @@
   <script src="js/components/mobile-menu.js"></script>
   <script src="js/components/scroll-animation.js"></script>
   <script src="js/main.js?v=2"></script>
+  <!-- UPCOMING EVENT POPUP -->
+  <div class="event-popup" id="event-popup" role="dialog" aria-modal="true" aria-label="Upcoming event: 15 days free Python training" hidden>
+    <div class="event-popup-box">
+      <button type="button" class="event-popup-close" id="event-popup-close" aria-label="Close popup">&times;</button>
+      <img src="assets/images/events/free-python-training-popup.jpg" alt="15 days free Python training at Swyam Prabha IT Academy, Bhopal. Call +91 91791 33358" width="1080" height="1350">
+      <div class="event-popup-actions">
+        <a class="ev-primary" href="tel:+919179133358">Call Now</a>
+        <a class="ev-ghost" href="contact/">Register Interest</a>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var pop=document.getElementById('event-popup');if(!pop)return;
+    var key='spa_event_popup_seen_python15',last=null;
+    try{if(sessionStorage.getItem(key))return;}catch(e){}
+    function open(){last=document.activeElement;pop.hidden=false;pop.classList.add('is-open');document.body.style.overflow='hidden';document.getElementById('event-popup-close').focus();}
+    function close(){pop.classList.remove('is-open');pop.hidden=true;document.body.style.overflow='';try{sessionStorage.setItem(key,'1');}catch(e){}if(last&&last.focus)last.focus();}
+    document.getElementById('event-popup-close').addEventListener('click',close);
+    pop.addEventListener('click',function(e){if(e.target===pop)close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.classList.contains('is-open'))close();});
+    pop.querySelectorAll('.event-popup-actions a').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem(key,'1');}catch(e){}});});
+    setTimeout(open,1200);
+  })();
+  </script>
+
 </body>
 </html>
