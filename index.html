@@ -33,6 +33,12 @@
   <link rel="stylesheet" href="css/main.css?v=14">
   <link rel="stylesheet" href="css/animations.css?v=9">
   <link rel="stylesheet" href="css/responsive.css?v=10">
+  <style>
+    .hero-photo-slider{position:relative;width:100%;aspect-ratio:4/3;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(40,30,90,.25);background:#e9e6f5}
+    .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 6s ease}
+    .hero-photo.is-active{opacity:1;transform:scale(1)}
+    @media (prefers-reduced-motion:reduce){.hero-photo{transition:opacity .3s}}
+  </style>
   <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s)
@@ -207,11 +213,15 @@
     <!-- RIGHT VISUAL -->
     <div class="hero-visual">
 
-      <img
-        src="assets/images/sp-it-academy-hero-art.png"
-        alt="Student learning technology with laptop"
-        class="hero-art"
-      >
+      <div class="hero-photo-slider" id="hero-photo-slider" aria-roledescription="carousel" aria-label="Photos from our workshops and classes">
+        <img class="hero-photo is-active" src="assets/images/hero/hero-1-workshop-students.jpg" alt="Trainer teaching a full classroom of students at a Swyam Prabha IT Academy workshop" width="1200" height="538" style="object-position:30% 50%">
+        <img class="hero-photo" src="assets/images/hero/hero-2-faculty-session.jpg" alt="Faculty and guests seated at a Swyam Prabha IT Academy session" width="1200" height="800" loading="lazy" style="object-position:50% 60%">
+        <img class="hero-photo" src="assets/images/hero/hero-3-data-analytics-class.jpg" alt="Trainer explaining Data Science concepts on the projector screen" width="1200" height="1200" loading="lazy" style="object-position:50% 40%">
+        <img class="hero-photo" src="assets/images/hero/hero-4-hands-on-lab.jpg" alt="Students getting hands-on guidance in a computer lab workshop" width="1200" height="1200" loading="lazy" style="object-position:50% 40%">
+      </div>
+
+      <!-- kept hidden so the existing hero-carousel.js never fails on a missing .hero-art -->
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" aria-hidden="true" class="hero-art" style="display:none">
 
     </div>
 
@@ -1004,6 +1014,18 @@
 
   <script src="data/courses.js?v=2"></script>
   <script src="js/components/hero-carousel.js"></script>
+  <script>
+  (function(){
+    var box=document.getElementById('hero-photo-slider');if(!box)return;
+    var imgs=box.querySelectorAll('.hero-photo'),num=document.getElementById('slide-number'),cur=0,lastTxt=num?num.textContent:'';
+    function show(i){i=((i%imgs.length)+imgs.length)%imgs.length;imgs[cur].classList.remove('is-active');imgs[i].classList.add('is-active');cur=i;}
+    // follow the existing hero controls (01-04) if they change
+    if(num&&window.MutationObserver){new MutationObserver(function(){var n=parseInt(num.textContent,10);if(n>=1){lastTxt=num.textContent;show(n-1);}}).observe(num,{childList:true,characterData:true,subtree:true});}
+    // fallback autoplay if the controls don't move on their own
+    setInterval(function(){var t=num?num.textContent:'';if(t===lastTxt){show(cur+1);if(num){lastTxt=num.textContent;}}else{lastTxt=t;}},6000);
+  })();
+  </script>
+
   <script src="js/components/course-filter.js"></script>
   <script src="js/components/scroll-progress.js?v=1"></script>
   <script src="js/components/mobile-menu.js"></script>
